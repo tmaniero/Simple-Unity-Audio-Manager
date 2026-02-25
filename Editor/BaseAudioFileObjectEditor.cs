@@ -162,7 +162,9 @@ namespace JSAM.JSAMEditor
         protected SerializedProperty files;
         protected SerializedProperty relativeVolume;
         protected SerializedProperty spatialize;
+        protected SerializedProperty minDistance;
         protected SerializedProperty maxDistance;
+        protected SerializedProperty rolloffMode;
         protected SerializedProperty playMaxDistance;
         protected SerializedProperty priority;
         protected SerializedProperty startingPitch;
@@ -192,7 +194,9 @@ namespace JSAM.JSAMEditor
 
             relativeVolume = FindProp(nameof(relativeVolume));
             spatialize = FindProp(nameof(spatialize));
+            minDistance = FindProp(nameof(minDistance));
             maxDistance = FindProp(nameof(maxDistance));
+            rolloffMode = FindProp(nameof(rolloffMode));
             playMaxDistance = FindProp(nameof(playMaxDistance));
             priority = FindProp(nameof(priority));
             startingPitch = FindProp(nameof(startingPitch));
@@ -257,6 +261,16 @@ namespace JSAM.JSAMEditor
             using (new EditorGUI.DisabledScope(!spatialize.boolValue))
             {
                 EditorGUI.BeginChangeCheck();
+                EditorGUILayout.PropertyField(minDistance);
+                if (EditorGUI.EndChangeCheck())
+                {
+                    if (minDistance.floatValue < 0)
+                    {
+                        minDistance.floatValue = -1;
+                    }
+                }
+
+                EditorGUI.BeginChangeCheck();
                 EditorGUILayout.PropertyField(maxDistance);
                 if (EditorGUI.EndChangeCheck())
                 {
@@ -265,6 +279,7 @@ namespace JSAM.JSAMEditor
                         maxDistance.floatValue = 0;
                     }
                 }
+                EditorGUILayout.PropertyField(rolloffMode);
                 EditorGUILayout.PropertyField(playMaxDistance);
             }
             EditorGUILayout.PropertyField(priority);
