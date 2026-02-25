@@ -163,6 +163,7 @@ namespace JSAM.JSAMEditor
         protected SerializedProperty relativeVolume;
         protected SerializedProperty spatialize;
         protected SerializedProperty maxDistance;
+        protected SerializedProperty playMaxDistance;
         protected SerializedProperty priority;
         protected SerializedProperty startingPitch;
         protected SerializedProperty pitchShift;
@@ -192,6 +193,7 @@ namespace JSAM.JSAMEditor
             relativeVolume = FindProp(nameof(relativeVolume));
             spatialize = FindProp(nameof(spatialize));
             maxDistance = FindProp(nameof(maxDistance));
+            playMaxDistance = FindProp(nameof(playMaxDistance));
             priority = FindProp(nameof(priority));
             startingPitch = FindProp(nameof(startingPitch));
             pitchShift = FindProp(nameof(pitchShift));
@@ -263,6 +265,7 @@ namespace JSAM.JSAMEditor
                         maxDistance.floatValue = 0;
                     }
                 }
+                EditorGUILayout.PropertyField(playMaxDistance);
             }
             EditorGUILayout.PropertyField(priority);
             EditorGUILayout.PropertyField(startingPitch);
