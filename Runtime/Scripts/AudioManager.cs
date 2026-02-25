@@ -45,18 +45,12 @@ namespace JSAM
         /// </summary>
         public AudioLibrary[] PreloadedLibraries => preloadedLibraries;
 
-        static AudioListener listener;
-        public static AudioListener AudioListener
-        {
-            get
-            {
-                if (!listener)
-                {
-                    listener = JSAMCompatibility.FindObjectOfType<AudioListener>();
-                }
-                return listener;
-            }
-        }
+        /// <summary>
+        /// The Audio Listener in your scene, will try to automatically set itself on start by looking at the object tagged as \"Main Camera\"
+        /// </summary>
+        [Tooltip("The Audio Listener in your scene, will try to automatically set itself on Start by looking in the object tagged as \"Main Camera\"")]
+        [SerializeField] AudioListener listener = null;
+        public static AudioListener AudioListener { get { return Instance.listener; } }
 
         bool doneLoading;
 
@@ -138,8 +132,13 @@ namespace JSAM
 
             if (!initialized)
             {
+                FindNewListener(false);
+
                 doneLoading = true;
             }
+
+            // HACK tmaniero: load libraries
+            LoadLibraries();
         }
 
         private void OnEnable()
@@ -159,18 +158,86 @@ namespace JSAM
             isQuitting = true;
         }
 
-        void Start()
+        void LoadLibraries()
         {
             foreach (var library in preloadedLibraries)
             {
                 InternalInstance.LoadAudioLibrary(library);
             }
+        }
+
+        void Start()
+        {
+            if (initialized)
+              return;
+
+            // HACK tmaniero: load libraries in Awake
+            //LoadLibraries();
+
+            BroadcastAudioListenerChange();
 
             initialized = true;
         }
 
+        void BroadcastAudioListenerChange()
+        {
+            // HACK tmaniero: broadcast OnAudioListenerChange
+            for (int i = 0; i < SceneManager.sceneCount; ++i)
+            {
+                var scene = SceneManager.GetSceneAt(i);
+                var robjs = scene.GetRootGameObjects();
+                foreach (var o in robjs)
+                {
+                    o.BroadcastMessage("OnAudioListenerChange", options: SendMessageOptions.DontRequireReceiver);
+                }
+            }
+        }
+
+        void FindNewListener(bool sendMessage = true)
+        {
+            if (listener == null)
+            {
+                bool success = false;
+
+                if (Application.isPlaying)
+                {
+                    if (Camera.main != null)
+                    {
+                        var l = Camera.main.GetComponent<AudioListener>();
+                        if (l)
+                        {
+                            listener = l;
+                            success = true;
+                        }
+                    }
+
+                    if (!success)
+                    {
+                        var l = FindObjectOfType<AudioListener>();
+                        if (l)
+                        {
+                            listener = l;
+                            success = true;
+                        }
+                    }
+                }
+
+                if (success)
+                {
+                    DebugLog("AudioManager located an AudioListener successfully!");
+                    if (sendMessage)
+                        BroadcastAudioListenerChange();
+                }
+                else
+                {
+                    DebugWarning("Scene is missing an AudioListener!");
+                }
+            }
+        }
+
         void OnSceneChanged(Scene scene1, Scene scene2)
         {
+            FindNewListener(initialized);
             if (JSAMSettings.Settings.StopSoundsOnSceneChanged)
             {
                 StopAllSounds();
