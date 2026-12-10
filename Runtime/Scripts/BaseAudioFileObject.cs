@@ -224,6 +224,9 @@ namespace JSAM
         [Tooltip("If true, will ignore the \"Time Scaled Sounds\" parameter in AudioManager and will keep playing the sound even when the Time Scale is set to 0")]
         public bool ignoreTimeScale = false;
 
+        [Tooltip("Delay between playing instances. Wait before to play another instance. Works only if maxPlayingInstances > 1")]
+        public float delayPlayingInstances = 0f;
+
         [Tooltip("The inclusive maximum number of playing instances this Audio File can take up at once. Helpful for things like gun shots where you can easily fire off 50 of the same Audio File in 1 frame. Leave at 0 if that is what you want.")]
         public uint maxPlayingInstances = 10;
 

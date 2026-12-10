@@ -495,21 +495,48 @@ namespace JSAM
         {
             if (sound.maxPlayingInstances > 0)
             {
-                if (limitedSounds.ContainsKey(sound))
+                List<SoundChannelHelper> soundlist;
+                if (!limitedSounds.ContainsKey(sound))
                 {
-                    if (limitedSounds[sound].Count >= sound.maxPlayingInstances)
-                    {
-                        var h = limitedSounds[sound][0];
-                        limitedSounds[sound].RemoveAt(0);
-                        limitedSounds[sound].Add(h);
-                        return h;
-                    }
+                    soundlist = new List<SoundChannelHelper>();
+                    limitedSounds.Add(sound, soundlist);
                 }
                 else
                 {
-                    limitedSounds.Add(sound, new List<SoundChannelHelper>());
+                    soundlist = limitedSounds[sound];
+                    if (soundlist.Count >= sound.maxPlayingInstances)
+                    {
+                        helper = null;
+                    }
+                    else if (soundlist.Count > 0)
+                    {
+                        float lastTimePlayed = 0f;
+                        for (int i = 0; i < soundlist.Count; ++i)
+                        {
+                            var h = soundlist[i];
+                            
+                            if (h.LastTimePlayed > lastTimePlayed)
+                            {
+                                lastTimePlayed = h.LastTimePlayed;
+                            }
+                        }
+
+                        if (sound.delayPlayingInstances > 0f)
+                        {
+                            float delay = (sound.ignoreTimeScale ? Time.unscaledTime : Time.time) - lastTimePlayed;
+                            if (delay < sound.delayPlayingInstances)
+                            {
+                                helper = null;
+                            }
+                        }
+                    }
                 }
-                limitedSounds[sound].Add(helper);
+
+                // add to list
+                if (helper != null)
+                {
+                    soundlist.Add(helper);
+                }
             }
             return helper;
         }
