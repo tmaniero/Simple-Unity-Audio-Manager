@@ -916,6 +916,23 @@ namespace JSAM
         }
         #endregion
 
+        #region StopPauseResumeChannel
+        public static void StopChannel(VolumeChannel channel)
+        {
+            InternalInstance.StopChannelInternal(channel);
+        }
+
+        public static void PauseChannel(VolumeChannel channel)
+        {
+            InternalInstance.PauseChannelInternal(channel);
+        }
+
+        public static void ResumeChannel(VolumeChannel channel)
+        {
+            InternalInstance.ResumeChannelInternal(channel);
+        }
+        #endregion
+
         /// <summary>
         /// TODO: Make this more stable
         /// Ensures that the AudioManager you think you're referring to actually exists in this scene
