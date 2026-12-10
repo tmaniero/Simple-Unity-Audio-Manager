@@ -20,6 +20,8 @@ namespace JSAM
         protected T audioFile;
         public T AudioFile { get { return audioFile; } }
 
+        protected float _lastTimePlayed = 0f;
+
         protected float _relativeVolume = 1f;
 
         protected abstract VolumeChannel DefaultChannel { get; }
@@ -66,6 +68,14 @@ namespace JSAM
             {
                 _relativeVolume = value;
                 if (AudioSource != null) AudioSource.volume = Volume;
+            }
+        }
+
+        public float LastTimePlayed
+        {
+            get
+            {
+                return _lastTimePlayed;
             }
         }
 
@@ -295,6 +305,8 @@ namespace JSAM
             AudioSource.priority = (int)audioFile.priority;
 
             AudioSource.pitch = audioFile.GetRandomPitch();
+
+            _lastTimePlayed = audioFile.ignoreTimeScale ? Time.unscaledTime : Time.time;
 
             ApplyEffects();
 
