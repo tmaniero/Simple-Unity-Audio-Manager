@@ -15,6 +15,7 @@ namespace JSAM.JSAMEditor
     {
         AudioMusicZone myScript;
 
+        SerializedProperty autoPlay;
         SerializedProperty keepPlayingWhenAway;
         SerializedProperty musicZones;
 
@@ -38,6 +39,7 @@ namespace JSAM.JSAMEditor
 
             myScript = (AudioMusicZone)target;
 
+            autoPlay = serializedObject.FindProperty(nameof(autoPlay));
             keepPlayingWhenAway = serializedObject.FindProperty(nameof(keepPlayingWhenAway));
             musicZones = serializedObject.FindProperty("MusicZones");
 
@@ -57,6 +59,7 @@ namespace JSAM.JSAMEditor
 
             DrawAudioProperty();
 
+            EditorGUILayout.PropertyField(autoPlay);
             EditorGUILayout.PropertyField(keepPlayingWhenAway);
 
             DrawPositionsEditor();
