@@ -99,6 +99,10 @@ namespace JSAM
         {
             foreach (var helper in OnSoundVolumeChanged) helper.VolumeChanged(channelVolume, realVolume);
         }
+        void UIVolumeChanged(float channelVolume, float realVolume)
+        {
+            foreach (var helper in OnUIVolumeChanged) helper.VolumeChanged(channelVolume, realVolume);
+        }
         void VoiceVolumeChanged(float channelVolume, float realVolume)
         {
             foreach (var helper in OnVoiceVolumeChanged) helper.VolumeChanged(channelVolume, realVolume);
@@ -160,6 +164,8 @@ namespace JSAM
         /// <summary> <inheritdoc cref="OnMusicVolumeChanged"/> </summary>
         public static List<IAudioHelperEvents> OnSoundVolumeChanged = new List<IAudioHelperEvents>();
         /// <summary> <inheritdoc cref="OnMusicVolumeChanged"/> </summary>
+        public static List<IAudioHelperEvents> OnUIVolumeChanged = new List<IAudioHelperEvents>();
+        /// <summary> <inheritdoc cref="OnMusicVolumeChanged"/> </summary>
         public static List<IAudioHelperEvents> OnVoiceVolumeChanged = new List<IAudioHelperEvents>();
 
         public static AudioManagerInternal Instance => AudioManager.InternalInstance;
@@ -182,6 +188,7 @@ namespace JSAM
 
             AudioManager.OnMusicVolumeChanged += MusicVolumeChanged;
             AudioManager.OnSoundVolumeChanged += SoundVolumeChanged;
+            AudioManager.OnUIVolumeChanged += UIVolumeChanged;
             AudioManager.OnVoiceVolumeChanged += VoiceVolumeChanged;
         }
 
@@ -239,6 +246,7 @@ namespace JSAM
 
             AudioManager.OnMusicVolumeChanged -= MusicVolumeChanged;
             AudioManager.OnSoundVolumeChanged -= SoundVolumeChanged;
+            AudioManager.OnUIVolumeChanged -= UIVolumeChanged;
             AudioManager.OnVoiceVolumeChanged -= VoiceVolumeChanged;
         }
 

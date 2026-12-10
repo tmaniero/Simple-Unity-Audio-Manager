@@ -879,7 +879,7 @@ namespace JSAM
                 var vol = Mathf.Clamp01(value);
                 if (InternalInstance.UIVolume == vol) return;
                 InternalInstance.UIVolume = vol;
-                OnUIVolumeChanged?.Invoke(InternalInstance.UIVolume);
+                OnUIVolumeChanged?.Invoke(InternalInstance.UIVolume, InternalInstance.ModifiedUIVolume);
             }
         }
         public static bool UIMuted
@@ -888,7 +888,7 @@ namespace JSAM
             set
             {
                 InternalInstance.UIMuted = value;
-                OnUIVolumeChanged?.Invoke(InternalInstance.UIVolume);
+                OnUIVolumeChanged?.Invoke(InternalInstance.UIVolume, InternalInstance.ModifiedUIVolume);
             }
         }
         /// <summary>
