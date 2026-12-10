@@ -84,10 +84,15 @@ namespace JSAM.JSAMEditor
         Color ButtonPressedColor { get { return GUI.color.Add(new Color(0.2f, 0.2f, 0.2f, 0)); } }
         Color ButtonColor { get { return GUI.color.Subtract(new Color(0.2f, 0.2f, 0.2f, 0)); } }
 
+#if UNITY_6000_5_OR_NEWER
+        [OnOpenAssetAttribute(1)]
+        public static bool OnDoubleClickAssets(EntityId ID, int line)
+#else
         [OnOpenAsset]
-        public static bool OnOpenAsset(int instanceID, int line)
+        public static bool OnOpenAsset(int ID, int line)
+#endif
         {
-            string assetPath = AssetDatabase.GetAssetPath(instanceID);
+            string assetPath = AssetDatabase.GetAssetPath(ID);
             var newAsset = AssetDatabase.LoadAssetAtPath<AudioLibrary>(assetPath);
             if (newAsset)
             {

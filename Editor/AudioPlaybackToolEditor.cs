@@ -151,10 +151,15 @@ namespace JSAM.JSAMEditor
             lastWindowSize = Window.position.size;
         }
 
-        [OnOpenAsset]
-        public static bool OnDoubleClickAssets(int instanceID, int line)
+#if UNITY_6000_5_OR_NEWER
+    [OnOpenAssetAttribute(1)]
+    public static bool OnDoubleClickAssets(EntityId ID, int line)
+#else
+    [OnOpenAsset]
+    public static bool OnOpenAsset(int ID, int line)
+#endif
         {
-            string assetPath = AssetDatabase.GetAssetPath(instanceID);
+            string assetPath = AssetDatabase.GetAssetPath(ID);
             var file = AssetDatabase.LoadAssetAtPath<BaseAudioFileObject>(assetPath);
             if (file)
             {
