@@ -566,6 +566,71 @@ namespace JSAM
         }
         #endregion
 
+        #region StopPauseResumeChannel
+        public void StopChannelInternal(VolumeChannel channel)
+        {
+            foreach (var helper in soundHelpers)
+            {
+                if (helper.AudioSource == null) continue;
+                if (helper.Channel == channel)
+                {
+                    helper.AudioSource.Stop();
+                }
+            }
+
+            foreach (var helper in musicHelpers)
+            {
+                if (helper.AudioSource == null) continue;
+                if (helper.Channel == channel)
+                {
+                    helper.AudioSource.Stop();
+                }
+            }
+        }
+
+        public void PauseChannelInternal(VolumeChannel channel)
+        {
+            foreach (var helper in soundHelpers)
+            {
+                if (helper.AudioSource == null) continue;
+                if (helper.Channel == channel)
+                {
+                    helper.AudioSource.Pause();
+                }
+            }
+
+            foreach (var helper in musicHelpers)
+            {
+                if (helper.AudioSource == null) continue;
+                if (helper.Channel == channel)
+                {
+                    helper.AudioSource.Pause();
+                }
+            }
+        }
+
+        public void ResumeChannelInternal(VolumeChannel channel)
+        {
+            foreach (var helper in soundHelpers)
+            {
+                if (helper.AudioSource == null) continue;
+                if (helper.Channel == channel)
+                {
+                    helper.AudioSource.UnPause();
+                }
+            }
+
+            foreach (var helper in musicHelpers)
+            {
+                if (helper.AudioSource == null) continue;
+                if (helper.Channel == channel)
+                {
+                    helper.AudioSource.UnPause();
+                }
+            }
+        }
+        #endregion
+
         public MusicChannelHelper GetFreeMusicHelper() => musicHelpers[GetFreeMusicChannel()];
 
         /// <returns>The index of the next free music channel</returns>
