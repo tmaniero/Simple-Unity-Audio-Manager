@@ -103,6 +103,8 @@ namespace JSAM
         /// <summary> <inheritdoc cref="OnMusicVolumeChanged"/> </summary>
         public static Action<float, float> OnSoundVolumeChanged;
         /// <summary> <inheritdoc cref="OnMusicVolumeChanged"/> </summary>
+        public static Action<float, float> OnUIVolumeChanged;
+        /// <summary> <inheritdoc cref="OnMusicVolumeChanged"/> </summary>
         public static Action<float, float> OnVoiceVolumeChanged;
         #endregion
 
@@ -116,6 +118,7 @@ namespace JSAM
             OnMasterVolumeChanged = null;
             OnMusicVolumeChanged = null;
             OnSoundVolumeChanged = null;
+            OnUIVolumeChanged = null;
             OnVoiceVolumeChanged = null;
         }
 
@@ -801,6 +804,7 @@ namespace JSAM
                 OnMasterVolumeChanged?.Invoke(vol);
                 OnMusicVolumeChanged?.Invoke(InternalInstance.MusicVolume, InternalInstance.ModifiedMusicVolume);
                 OnSoundVolumeChanged?.Invoke(InternalInstance.SoundVolume, InternalInstance.ModifiedSoundVolume);
+                OnUIVolumeChanged?.Invoke(InternalInstance.UIVolume, InternalInstance.ModifiedUIVolume);
                 OnVoiceVolumeChanged?.Invoke(InternalInstance.VoiceVolume, InternalInstance.ModifiedVoiceVolume);
             }
         }
@@ -814,6 +818,7 @@ namespace JSAM
                 OnMasterVolumeChanged?.Invoke(InternalInstance.MasterVolume);
                 OnMusicVolumeChanged?.Invoke(InternalInstance.MusicVolume, InternalInstance.ModifiedMusicVolume);
                 OnSoundVolumeChanged?.Invoke(InternalInstance.SoundVolume, InternalInstance.ModifiedSoundVolume);
+                OnUIVolumeChanged?.Invoke(InternalInstance.UIVolume, InternalInstance.ModifiedUIVolume);
                 OnVoiceVolumeChanged?.Invoke(InternalInstance.VoiceVolume, InternalInstance.ModifiedVoiceVolume);
             }
         }
@@ -861,6 +866,29 @@ namespace JSAM
             { 
                 InternalInstance.SoundMuted = value; 
                 OnSoundVolumeChanged?.Invoke(InternalInstance.SoundVolume, InternalInstance.ModifiedSoundVolume);
+            }
+        }
+        /// <summary>
+        /// Get the current volume of UIs as a normalized float from 0 to 1
+        /// </summary>
+        public static float UIVolume 
+        { 
+            get => InternalInstance.UIVolume;
+            set
+            {
+                var vol = Mathf.Clamp01(value);
+                if (InternalInstance.UIVolume == vol) return;
+                InternalInstance.UIVolume = vol;
+                OnUIVolumeChanged?.Invoke(InternalInstance.UIVolume);
+            }
+        }
+        public static bool UIMuted
+        {
+            get => InternalInstance.UIMuted;
+            set
+            {
+                InternalInstance.UIMuted = value;
+                OnUIVolumeChanged?.Invoke(InternalInstance.UIVolume);
             }
         }
         /// <summary>

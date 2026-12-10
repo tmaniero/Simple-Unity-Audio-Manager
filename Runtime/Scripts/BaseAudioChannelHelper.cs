@@ -49,6 +49,9 @@ namespace JSAM
                     case VolumeChannel.Sound:
                         vol = AudioManager.InternalInstance.ModifiedSoundVolume;
                         break;
+                    case VolumeChannel.UI:
+                        vol = AudioManager.InternalInstance.ModifiedUIVolume;
+                        break;
                     case VolumeChannel.Voice:
                         vol = AudioManager.InternalInstance.ModifiedVoiceVolume;
                         break;
@@ -214,6 +217,9 @@ namespace JSAM
                 case VolumeChannel.Sound:
                     AudioManagerInternal.OnSoundVolumeChanged.Add(this);
                     break;
+                case VolumeChannel.UI:
+                    AudioManager.OnUIVolumeChanged += OnUpdateVolume;
+                    break;
                 case VolumeChannel.Voice:
                     AudioManagerInternal.OnVoiceVolumeChanged.Add(this);
                     break;
@@ -230,6 +236,9 @@ namespace JSAM
                     break;
                 case VolumeChannel.Sound:
                     AudioManagerInternal.OnSoundVolumeChanged.Remove(this);
+                    break;
+                case VolumeChannel.UI:
+                    AudioManager.OnUIVolumeChanged -= OnUpdateVolume;
                     break;
                 case VolumeChannel.Voice:
                     AudioManagerInternal.OnVoiceVolumeChanged.Remove(this);

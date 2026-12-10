@@ -138,6 +138,9 @@ namespace JSAM
         [SerializeField] AudioMixerGroup soundGroup;
         public AudioMixerGroup SoundGroup => soundGroup;
 
+        [SerializeField] AudioMixerGroup uiGroup;
+        public AudioMixerGroup UIGroup => uiGroup;
+
         [SerializeField] AudioMixerGroup voiceGroup;
         public AudioMixerGroup VoiceGroup => voiceGroup;
 
@@ -157,6 +160,10 @@ namespace JSAM
         [SerializeField] string soundMutedKey = "JSAM_SOUND_MUTE";
         public string SoundVolumeKey => soundVolumeKey;
         public string SoundMutedKey => soundMutedKey;
+        [SerializeField] string uiVolumeKey = "JSAM_UI_VOL";
+        [SerializeField] string uiMutedKey = "JSAM_UI_MUTE";
+        public string UIVolumeKey => uiVolumeKey;
+        public string UIMutedKey => uiMutedKey;
         [SerializeField] string voiceVolumeKey = "JSAM_VOICE_VOL";
         [SerializeField] string voiceMutedKey = "JSAM_VOICE_MUTE";
         public string VoiceVolumeKey => voiceVolumeKey;
