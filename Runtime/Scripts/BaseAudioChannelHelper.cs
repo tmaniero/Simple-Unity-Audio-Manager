@@ -20,6 +20,8 @@ namespace JSAM
         protected T audioFile;
         public T AudioFile { get { return audioFile; } }
 
+        protected float _relativeVolume = 1f;
+
         protected abstract VolumeChannel DefaultChannel { get; }
 
         public VolumeChannel Channel
@@ -56,8 +58,14 @@ namespace JSAM
                         vol = AudioManager.InternalInstance.ModifiedVoiceVolume;
                         break;
                 }
+                vol *= _relativeVolume;
                 if (audioFile) vol *= audioFile.relativeVolume;
                 return vol;
+            }
+            set
+            {
+                _relativeVolume = value;
+                if (AudioSource != null) AudioSource.volume = Volume;
             }
         }
 
@@ -273,6 +281,7 @@ namespace JSAM
             }
 
             SubscribeToVolumeEvents();
+            _relativeVolume = 1f; // reset relative channel volume
             AudioSource.volume = Volume;
 
             if (audioFile.fadeInOut)
