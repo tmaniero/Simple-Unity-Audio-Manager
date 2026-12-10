@@ -34,6 +34,11 @@ namespace JSAM
         public float SoundVolume = 1;
         public float ModifiedSoundVolume => ModifiedMasterVolume * SoundVolume * Convert.ToInt32(!SoundMuted);
 
+        public bool UIMuted = false;
+        public float UIVolume = 1;
+        public float ModifiedUIVolume => ModifiedMasterVolume * UIVolume * Convert.ToInt32(!UIMuted);
+
+
         public bool VoiceMuted = false;
         public float VoiceVolume = 1;
         public float ModifiedVoiceVolume => ModifiedMasterVolume * VoiceVolume * Convert.ToInt32(!VoiceMuted);
@@ -45,6 +50,7 @@ namespace JSAM
             PlayerPrefs.SetFloat(Settings.MasterVolumeKey, MasterVolume);
             PlayerPrefs.SetFloat(Settings.MusicVolumeKey, MusicVolume);
             PlayerPrefs.SetFloat(Settings.SoundVolumeKey, SoundVolume);
+            PlayerPrefs.SetFloat(Settings.UIVolumeKey, UIVolume);
             PlayerPrefs.SetFloat(Settings.VoiceVolumeKey, VoiceVolume);
 
             PlayerPrefs.SetInt(Settings.MasterMutedKey, Convert.ToInt16(MasterMuted));
@@ -465,6 +471,7 @@ namespace JSAM
             if (!helperOverride)
             {
                 helper = HandleLimitedInstances(sound, helper);
+                if (helper == null) return null;
             }
             helper.AssignNewFile(sound);
             helper.SetSpatializationTarget(newTransform);
@@ -490,6 +497,7 @@ namespace JSAM
             if (!helperOverride)
             {
                 helper = HandleLimitedInstances(sound, helper);
+                if (helper == null) return null;
             }
             helper.AssignNewFile(sound);
             helper.SetSpatializationTarget(position);

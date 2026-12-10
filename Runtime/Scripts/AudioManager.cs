@@ -114,6 +114,10 @@ namespace JSAM
         /// </summary>
         public static Action<float> OnSoundVolumeChanged;
         /// <summary>
+        /// Invoked when the volume of the UI channel is changed. Passes the new volume as a normalized float value between 0 and 1
+        /// </summary>
+        public static Action<float> OnUIVolumeChanged;
+        /// <summary>
         /// Invoked when the volume of the Voice channel is changed. Passes the new volume as a normalized float value between 0 and 1
         /// </summary>
         public static Action<float> OnVoiceVolumeChanged;
@@ -129,6 +133,7 @@ namespace JSAM
             OnMasterVolumeChanged = null;
             OnMusicVolumeChanged = null;
             OnSoundVolumeChanged = null;
+            OnUIVolumeChanged = null;
             OnVoiceVolumeChanged = null;
         }
 
@@ -833,6 +838,7 @@ namespace JSAM
                 OnMasterVolumeChanged?.Invoke(vol);
                 OnMusicVolumeChanged?.Invoke(InternalInstance.MusicVolume);
                 OnSoundVolumeChanged?.Invoke(InternalInstance.SoundVolume);
+                OnUIVolumeChanged?.Invoke(InternalInstance.UIVolume);
                 OnVoiceVolumeChanged?.Invoke(InternalInstance.VoiceVolume);
             }
         }
@@ -846,6 +852,7 @@ namespace JSAM
                 OnMasterVolumeChanged?.Invoke(InternalInstance.MasterVolume);
                 OnMusicVolumeChanged?.Invoke(InternalInstance.MusicVolume);
                 OnSoundVolumeChanged?.Invoke(InternalInstance.SoundVolume);
+                OnUIVolumeChanged?.Invoke(InternalInstance.UIVolume);
                 OnVoiceVolumeChanged?.Invoke(InternalInstance.VoiceVolume);
             }
         }
@@ -893,6 +900,29 @@ namespace JSAM
             { 
                 InternalInstance.SoundMuted = value; 
                 OnSoundVolumeChanged?.Invoke(InternalInstance.SoundVolume);
+            }
+        }
+        /// <summary>
+        /// Get the current volume of UIs as a normalized float from 0 to 1
+        /// </summary>
+        public static float UIVolume 
+        { 
+            get => InternalInstance.UIVolume;
+            set
+            {
+                var vol = Mathf.Clamp01(value);
+                if (InternalInstance.UIVolume == vol) return;
+                InternalInstance.UIVolume = vol;
+                OnUIVolumeChanged?.Invoke(InternalInstance.UIVolume);
+            }
+        }
+        public static bool UIMuted
+        {
+            get => InternalInstance.UIMuted;
+            set
+            {
+                InternalInstance.UIMuted = value;
+                OnUIVolumeChanged?.Invoke(InternalInstance.UIVolume);
             }
         }
         /// <summary>

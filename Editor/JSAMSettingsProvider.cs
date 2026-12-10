@@ -32,6 +32,7 @@ namespace JSAM.JSAMEditor
             masterGroup,
             musicGroup,
             soundGroup,
+            uiGroup,
             voiceGroup,
 
             saveVolumeToPlayerPrefs,
@@ -41,6 +42,8 @@ namespace JSAM.JSAMEditor
             musicMutedKey,
             soundVolumeKey,
             soundMutedKey,
+            uiVolumeKey,
+            uiMutedKey,
             voiceVolumeKey,
             voiceMutedKey,
 
@@ -75,6 +78,7 @@ namespace JSAM.JSAMEditor
             masterGroup = SettingsSO.FindProperty(nameof(masterGroup));
             musicGroup = SettingsSO.FindProperty(nameof(musicGroup));
             soundGroup = SettingsSO.FindProperty(nameof(soundGroup));
+            uiGroup = SettingsSO.FindProperty(nameof(uiGroup));
             voiceGroup = SettingsSO.FindProperty(nameof(voiceGroup));
 
             saveVolumeToPlayerPrefs = SettingsSO.FindProperty(nameof(saveVolumeToPlayerPrefs));
@@ -84,6 +88,8 @@ namespace JSAM.JSAMEditor
             musicMutedKey = SettingsSO.FindProperty(nameof(musicMutedKey));
             soundVolumeKey = SettingsSO.FindProperty(nameof(soundVolumeKey));
             soundMutedKey = SettingsSO.FindProperty(nameof(soundMutedKey));
+            uiVolumeKey = SettingsSO.FindProperty(nameof(uiVolumeKey));
+            uiMutedKey = SettingsSO.FindProperty(nameof(uiMutedKey));
             voiceVolumeKey = SettingsSO.FindProperty(nameof(voiceVolumeKey));
             voiceMutedKey = SettingsSO.FindProperty(nameof(voiceMutedKey));
 
@@ -200,6 +206,7 @@ namespace JSAM.JSAMEditor
                 EditorGUILayout.PropertyField(masterGroup);
                 EditorGUILayout.PropertyField(musicGroup);
                 EditorGUILayout.PropertyField(soundGroup);
+                EditorGUILayout.PropertyField(uiGroup);
                 EditorGUILayout.PropertyField(voiceGroup);
             }
             EditorCompatability.EndSpecialFoldoutGroup();
@@ -216,6 +223,8 @@ namespace JSAM.JSAMEditor
                 EditorGUILayout.PropertyField(musicMutedKey);
                 EditorGUILayout.PropertyField(soundVolumeKey);
                 EditorGUILayout.PropertyField(soundMutedKey);
+                EditorGUILayout.PropertyField(uiVolumeKey);
+                EditorGUILayout.PropertyField(uiMutedKey);
                 EditorGUILayout.PropertyField(voiceVolumeKey);
                 EditorGUILayout.PropertyField(voiceMutedKey);
                 EditorGUI.EndDisabledGroup();

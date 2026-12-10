@@ -39,6 +39,7 @@ namespace JSAM
         None,
         Music,
         Sound,
+        UI,
         Voice
     }
 
