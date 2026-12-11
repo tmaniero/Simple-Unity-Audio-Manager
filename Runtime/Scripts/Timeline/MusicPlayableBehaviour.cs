@@ -100,8 +100,10 @@ namespace JSAM
                 case PlayState.Playing: // Just paused in-editor
                     Helper.AudioSource.Pause();
                     break;
+#if !UNITY_6000_7_OR_NEWER
                 case PlayState.Delayed:
                     break;
+#endif
             }
 #if PrintStuff
             Debug.Log(nameof(OnBehaviourPause) +
